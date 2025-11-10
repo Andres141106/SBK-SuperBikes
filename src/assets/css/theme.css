@@ -1,0 +1,233 @@
+/* 🎨 Paleta y estilo base SBK–SuperBikes */
+
+/* 1️⃣ Colores principales (modo racing: rojo, negro, cian) */
+:root {
+  --sbk-bg: #0b0d10;        /* Fondo principal: negro racing */
+  --sbk-bg-soft: #14181d;   /* Paneles / tarjetas */
+  --sbk-text: #e6e9ef;      /* Texto principal */
+  --sbk-muted: #9aa4af;     /* Texto secundario */
+  --sbk-accent: #e10600;    /* Rojo SBK */
+  --sbk-accent-2: #00e5ff;  /* Azul-cian de contraste */
+  --sbk-border: #1f242b;
+  --sbk-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* 2️⃣ Estilos globales */
+html, body, #app {
+  background: var(--sbk-bg);
+  color: var(--sbk-text);
+  font-family: "Poppins", sans-serif;
+  min-height: 100%;
+}
+
+/* 3️⃣ Enlaces */
+a {
+  color: var(--sbk-text);
+  text-decoration: none;
+  transition: 0.2s;
+}
+a:hover {
+  color: var(--sbk-accent-2);
+}
+
+/* 4️⃣ Botones personalizados */
+.btn-sbk {
+  background: var(--sbk-accent);
+  color: white;
+  border: none;
+  transition: 0.3s;
+}
+.btn-sbk:hover {
+  filter: brightness(1.15);
+}
+.btn-outline-sbk {
+  border: 1px solid var(--sbk-accent);
+  color: var(--sbk-accent);
+}
+.btn-outline-sbk:hover {
+  background: var(--sbk-accent);
+  color: #fff;
+}
+
+/* 5️⃣ Tarjetas / paneles */
+.sbk-card {
+  background: var(--sbk-bg-soft);
+  border: 1px solid var(--sbk-border);
+  border-radius: 16px;
+  box-shadow: var(--sbk-shadow);
+  padding: 20px;
+}
+
+/* 6️⃣ Navbar con efecto glass */
+.navbar-transp {
+  background: rgba(10, 12, 16, 0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--sbk-border);
+}
+
+/* 7️⃣ Secciones */
+.section {
+  padding: clamp(40px, 8vw, 96px) 0;
+}
+
+/* 8️⃣ Hero principal */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(50% 50% at 50% 30%, rgba(225, 6, 0, 0.3), transparent 60%),
+              radial-gradient(40% 40% at 80% 70%, rgba(0, 229, 255, 0.2), transparent 60%);
+  filter: blur(40px);
+}
+.hero .hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.hero .lead {
+  color: var(--sbk-muted);
+}
+
+/* Sidebar/menus – estilos por clases router */
+.router-link-active,
+.router-link-exact-active {
+  color: var(--sbk-accent-2);
+}
+
+/* Mejor legibilidad de links oscuros en panel lateral */
+.nav .nav-link {
+  color: var(--sbk-text);
+}
+.nav .nav-link.active {
+  color: var(--sbk-text);
+}
+
+/* ====== HERO LIGHTS (ornamentos suaves) ====== */
+.hero-light {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .23;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.hero-light--red { background: radial-gradient(circle, rgba(225,6,0,.7), transparent 60%); top: -20vmax; left: -10vmax; }
+.hero-light--cyan { background: radial-gradient(circle, rgba(0,229,255,.6), transparent 60%); bottom: -25vmax; right: -10vmax; }
+
+/* ====== SPONSORS STRIP (marquee accesible) ====== */
+.section-sponsors {
+  padding: 24px 0;
+  border-top: 1px solid var(--sbk-border);
+  border-bottom: 1px solid var(--sbk-border);
+  background: linear-gradient(0deg, rgba(255,255,255,.02), transparent);
+}
+.sponsors-track {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.sponsors-track { animation: sponsors-marquee 32s linear infinite; }
+@keyframes sponsors-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sbk-bg-soft);
+  border: 1px solid var(--sbk-border);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.sponsor-svg {
+  width: 120px; height: 32px;
+  fill: #0f1318; /* bloque simulando logo */
+  stroke: #222a33; stroke-width: 1;
+  border-radius: 6px;
+}
+.sponsor-label { color: var(--sbk-muted); font-size: .9rem; letter-spacing: .6px; }
+
+/* ====== SHOWROOM GRID / IMAGEN DEMO ====== */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+.grid-products > * { grid-column: span 12; }
+@media (min-width: 768px) {
+  .grid-products > * { grid-column: span 6; }
+  .grid-products > .span-2 { grid-column: span 12; }
+}
+@media (min-width: 1200px) {
+  .grid-products > * { grid-column: span 3; }
+  .grid-products > .span-2 { grid-column: span 6; }
+}
+.showroom-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background:
+    radial-gradient(40% 60% at 80% 30%, rgba(0,229,255,.25), transparent 60%),
+    radial-gradient(40% 60% at 20% 70%, rgba(225,6,0,.25), transparent 60%),
+    linear-gradient(135deg, #0f1216, #0a0d11);
+}
+
+/* ====== REVEAL ON SCROLL (sin librerías) ====== */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px) scale(.98);
+  transition: .6s ease-out;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.delay-1 { transition-delay: .08s; }
+.delay-2 { transition-delay: .16s; }
+
+/* Arreglar contraste en las tarjetas de colecciones */
+.sbk-card {
+  background: var(--sbk-bg-soft);
+  color: var(--sbk-text);
+  border: 1px solid var(--sbk-border);
+}
+.sbk-card h5 {
+  color: var(--sbk-text);
+}
+.sbk-card p {
+  color: var(--sbk-muted);
+}
+
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+.grid-products > * { grid-column: span 12; }
+
+@media (min-width: 768px) {
+  .grid-products > * { grid-column: span 6; }
+  .grid-products > .span-2 { grid-column: span 12; }
+}
+
+@media (min-width: 1200px) {
+  .grid-products > * { grid-column: span 3; }
+  .grid-products > .span-2 { grid-column: span 6; }
+}
